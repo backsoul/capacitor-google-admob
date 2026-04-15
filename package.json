@@ -1,0 +1,64 @@
+{
+  "name": "@backsoul/capacitor-google-admob",
+  "version": "0.1.0",
+  "description": "Capacitor plugin for Google AdMob on iOS and Android: banner, interstitial, rewarded, rewarded interstitial, app open, and native advanced. Ionic Angular compatible.",
+  "main": "dist/esm/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "files": [
+    "android/",
+    "ios/",
+    "dist/",
+    "src/",
+    "BacksoulCapacitorGoogleAdmob.podspec",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "rimraf dist && tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "capacitor",
+    "admob",
+    "google-admob",
+    "google-mobile-ads",
+    "ionic",
+    "android",
+    "ios",
+    "banner",
+    "interstitial",
+    "rewarded",
+    "rewarded-interstitial",
+    "app-open",
+    "native-ad",
+    "native-advanced",
+    "backsoul"
+  ],
+  "author": "backsoul",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/backsoul/capacitor-google-admob.git"
+  },
+  "bugs": {
+    "url": "https://github.com/backsoul/capacitor-google-admob/issues"
+  },
+  "homepage": "https://github.com/backsoul/capacitor-google-admob#readme",
+  "peerDependencies": {
+    "@capacitor/core": ">=6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/core": "^8.3.0",
+    "rimraf": "^6.0.1",
+    "typescript": "~5.4.0"
+  },
+  "capacitor": {
+    "android": {
+      "src": "android"
+    },
+    "ios": {
+      "src": "ios"
+    }
+  }
+}
