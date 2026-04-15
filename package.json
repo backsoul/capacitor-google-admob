@@ -14,6 +14,8 @@
   },
   "files": [
     "android/",
+    "!android/build",
+    "!android/.gradle",
     "ios/",
     "dist/",
     "BacksoulCapacitorGoogleAdmob.podspec",
