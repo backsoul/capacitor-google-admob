@@ -12,7 +12,6 @@ import android.widget.ImageView
 import android.widget.RatingBar
 import android.widget.TextView
 import com.getcapacitor.JSObject
-import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdLoader
@@ -25,7 +24,7 @@ import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.nativead.NativeAdOptions
 import com.google.android.gms.ads.nativead.NativeAdView
 
-internal class NativeAdvancedAdController(private val plugin: Plugin) {
+internal class NativeAdvancedAdController(private val plugin: BacksoulGoogleAdmobPlugin) {
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private var currentNativeAd: NativeAd? = null
@@ -137,7 +136,7 @@ internal class NativeAdvancedAdController(private val plugin: Plugin) {
                     if (h > 0) {
                         val payload = JSObject()
                         payload.put("heightPx", h)
-                        plugin.notifyListeners("nativeAdvancedHeightChanged", payload)
+                        plugin.emit("nativeAdvancedHeightChanged", payload)
                     }
                 }
             }
@@ -147,7 +146,7 @@ internal class NativeAdvancedAdController(private val plugin: Plugin) {
             if (h > 0) {
                 val payload = JSObject()
                 payload.put("heightPx", h)
-                plugin.notifyListeners("nativeAdvancedHeightChanged", payload)
+                plugin.emit("nativeAdvancedHeightChanged", payload)
             }
         }
     }

@@ -1,0 +1,11 @@
+# No incluir en el tarball de npm
+node_modules/
+.git/
+*.log
+.DS_Store
+android/build/
+android/.gradle/
+**/.idea/
+**/*.iml
+coverage/
+.vscode/

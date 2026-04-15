@@ -1,5 +1,6 @@
 package com.backsoul.capacitorgoogleadmob
 
+import com.getcapacitor.JSObject
 import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
 import com.getcapacitor.PluginMethod
@@ -12,6 +13,11 @@ class BacksoulGoogleAdmobPlugin : Plugin() {
     private val banner = BannerAdController(this)
     private val fullScreen = FullScreenAdController(this)
     private val nativeAdvanced = NativeAdvancedAdController(this)
+
+    /** Controllers are not Plugin subclasses; Capacitor 8 keeps [notifyListeners] protected. */
+    internal fun emit(eventName: String, payload: JSObject = JSObject()) {
+        notifyListeners(eventName, payload)
+    }
 
     @PluginMethod
     fun initialize(call: PluginCall) {

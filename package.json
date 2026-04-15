@@ -1,19 +1,28 @@
 {
   "name": "@backsoul/capacitor-google-admob",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Capacitor plugin for Google AdMob on iOS and Android: banner, interstitial, rewarded, rewarded interstitial, app open, and native advanced. Ionic Angular compatible.",
   "main": "dist/esm/index.js",
   "module": "dist/esm/index.js",
   "types": "dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "types": "./dist/esm/index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
     "android/",
     "ios/",
     "dist/",
-    "src/",
     "BacksoulCapacitorGoogleAdmob.podspec",
     "LICENSE",
     "README.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "rimraf dist && tsc -p tsconfig.json",
     "prepublishOnly": "npm run build"
@@ -35,7 +44,10 @@
     "native-advanced",
     "backsoul"
   ],
-  "author": "backsoul",
+  "author": {
+    "name": "backsoul",
+    "url": "https://github.com/backsoul"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -45,6 +57,9 @@
     "url": "https://github.com/backsoul/capacitor-google-admob/issues"
   },
   "homepage": "https://github.com/backsoul/capacitor-google-admob#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "peerDependencies": {
     "@capacitor/core": ">=6.0.0"
   },

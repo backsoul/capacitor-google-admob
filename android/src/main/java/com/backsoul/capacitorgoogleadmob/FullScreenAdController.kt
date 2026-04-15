@@ -1,7 +1,6 @@
 package com.backsoul.capacitorgoogleadmob
 
 import com.getcapacitor.JSObject
-import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
@@ -17,7 +16,7 @@ import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAd
 import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAdLoadCallback
 
-internal class FullScreenAdController(private val plugin: Plugin) {
+internal class FullScreenAdController(private val plugin: BacksoulGoogleAdmobPlugin) {
 
     private var interstitial: InterstitialAd? = null
     private var rewarded: RewardedAd? = null
@@ -46,14 +45,14 @@ internal class FullScreenAdController(private val plugin: Plugin) {
                         object : FullScreenContentCallback() {
                             override fun onAdDismissedFullScreenContent() {
                                 interstitial = null
-                                plugin.notifyListeners("interstitialDismissed", JSObject())
+                                plugin.emit("interstitialDismissed", JSObject())
                             }
 
                             override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                                 interstitial = null
                             }
                         }
-                    plugin.notifyListeners("interstitialLoaded", JSObject())
+                    plugin.emit("interstitialLoaded", JSObject())
                     call.resolve()
                 }
 
@@ -61,7 +60,7 @@ internal class FullScreenAdController(private val plugin: Plugin) {
                     val o = JSObject()
                     o.put("code", error.code)
                     o.put("message", error.message)
-                    plugin.notifyListeners("interstitialFailedToLoad", o)
+                    plugin.emit("interstitialFailedToLoad", o)
                     call.reject(error.message ?: "load failed")
                 }
             }
@@ -102,10 +101,10 @@ internal class FullScreenAdController(private val plugin: Plugin) {
                         object : FullScreenContentCallback() {
                             override fun onAdDismissedFullScreenContent() {
                                 rewarded = null
-                                plugin.notifyListeners("rewardedDismissed", JSObject())
+                                plugin.emit("rewardedDismissed", JSObject())
                             }
                         }
-                    plugin.notifyListeners("rewardedLoaded", JSObject())
+                    plugin.emit("rewardedLoaded", JSObject())
                     call.resolve()
                 }
 
@@ -113,7 +112,7 @@ internal class FullScreenAdController(private val plugin: Plugin) {
                     val o = JSObject()
                     o.put("code", error.code)
                     o.put("message", error.message)
-                    plugin.notifyListeners("rewardedFailedToLoad", o)
+                    plugin.emit("rewardedFailedToLoad", o)
                     call.reject(error.message ?: "load failed")
                 }
             }
@@ -137,7 +136,7 @@ internal class FullScreenAdController(private val plugin: Plugin) {
                     val o = JSObject()
                     o.put("type", item.type)
                     o.put("amount", item.amount)
-                    plugin.notifyListeners("rewardedEarned", o)
+                    plugin.emit("rewardedEarned", o)
                 }
             )
             call.resolve()
@@ -162,10 +161,10 @@ internal class FullScreenAdController(private val plugin: Plugin) {
                         object : FullScreenContentCallback() {
                             override fun onAdDismissedFullScreenContent() {
                                 rewardedInterstitial = null
-                                plugin.notifyListeners("rewardedInterstitialDismissed", JSObject())
+                                plugin.emit("rewardedInterstitialDismissed", JSObject())
                             }
                         }
-                    plugin.notifyListeners("rewardedInterstitialLoaded", JSObject())
+                    plugin.emit("rewardedInterstitialLoaded", JSObject())
                     call.resolve()
                 }
 
@@ -173,7 +172,7 @@ internal class FullScreenAdController(private val plugin: Plugin) {
                     val o = JSObject()
                     o.put("code", error.code)
                     o.put("message", error.message)
-                    plugin.notifyListeners("rewardedInterstitialFailedToLoad", o)
+                    plugin.emit("rewardedInterstitialFailedToLoad", o)
                     call.reject(error.message ?: "load failed")
                 }
             }
@@ -197,7 +196,7 @@ internal class FullScreenAdController(private val plugin: Plugin) {
                     val o = JSObject()
                     o.put("type", item.type)
                     o.put("amount", item.amount)
-                    plugin.notifyListeners("rewardedInterstitialEarned", o)
+                    plugin.emit("rewardedInterstitialEarned", o)
                 }
             )
             call.resolve()
@@ -222,10 +221,10 @@ internal class FullScreenAdController(private val plugin: Plugin) {
                         object : FullScreenContentCallback() {
                             override fun onAdDismissedFullScreenContent() {
                                 appOpen = null
-                                plugin.notifyListeners("appOpenDismissed", JSObject())
+                                plugin.emit("appOpenDismissed", JSObject())
                             }
                         }
-                    plugin.notifyListeners("appOpenLoaded", JSObject())
+                    plugin.emit("appOpenLoaded", JSObject())
                     call.resolve()
                 }
 
@@ -233,7 +232,7 @@ internal class FullScreenAdController(private val plugin: Plugin) {
                     val o = JSObject()
                     o.put("code", error.code)
                     o.put("message", error.message)
-                    plugin.notifyListeners("appOpenFailedToLoad", o)
+                    plugin.emit("appOpenFailedToLoad", o)
                     call.reject(error.message ?: "load failed")
                 }
             }

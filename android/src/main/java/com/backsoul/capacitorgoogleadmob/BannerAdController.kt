@@ -1,11 +1,9 @@
 package com.backsoul.capacitorgoogleadmob
 
-import android.util.DisplayMetrics
 import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import com.getcapacitor.JSObject
-import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
@@ -13,7 +11,7 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 
-internal class BannerAdController(private val plugin: Plugin) {
+internal class BannerAdController(private val plugin: BacksoulGoogleAdmobPlugin) {
 
     private var adView: AdView? = null
     private var container: FrameLayout? = null
@@ -86,15 +84,14 @@ internal class BannerAdController(private val plugin: Plugin) {
             av.adListener =
                 object : AdListener() {
                     override fun onAdLoaded() {
-                        val size = av.adSize
-                        val dm = DisplayMetrics()
-                        activity.windowManager.defaultDisplay.getMetrics(dm)
-                        val w = (size.widthInPixels / dm.density).toInt()
-                        val h = (size.heightInPixels / dm.density).toInt()
+                        val size = av.adSize ?: return
+                        val dm = activity.resources.displayMetrics
+                        val w = (size.getWidthInPixels(activity) / dm.density).toInt()
+                        val h = (size.getHeightInPixels(activity) / dm.density).toInt()
                         val o = JSObject()
                         o.put("width", w)
                         o.put("height", h)
-                        plugin.notifyListeners("bannerSizeChanged", o)
+                        plugin.emit("bannerSizeChanged", o)
                     }
 
                     override fun onAdFailedToLoad(error: LoadAdError) {
