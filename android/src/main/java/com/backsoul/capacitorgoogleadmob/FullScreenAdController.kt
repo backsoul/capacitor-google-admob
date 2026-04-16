@@ -24,7 +24,6 @@ internal class FullScreenAdController(private val plugin: BacksoulGoogleAdmobPlu
     private var appOpen: AppOpenAd? = null
 
     fun loadInterstitial(call: PluginCall) {
-        val ctx = plugin.context
         val activity = plugin.activity ?: run {
             call.reject("No activity")
             return
@@ -34,37 +33,39 @@ internal class FullScreenAdController(private val plugin: BacksoulGoogleAdmobPlu
             return
         }
         val req = AdMobConfig.buildRequest(call.getBoolean("isTesting", false) == true)
-        InterstitialAd.load(
-            ctx,
-            adUnitId,
-            req,
-            object : InterstitialAdLoadCallback() {
-                override fun onAdLoaded(ad: InterstitialAd) {
-                    interstitial = ad
-                    ad.fullScreenContentCallback =
-                        object : FullScreenContentCallback() {
-                            override fun onAdDismissedFullScreenContent() {
-                                interstitial = null
-                                plugin.emit("interstitialDismissed", JSObject())
-                            }
+        activity.runOnUiThread {
+            InterstitialAd.load(
+                activity,
+                adUnitId,
+                req,
+                object : InterstitialAdLoadCallback() {
+                    override fun onAdLoaded(ad: InterstitialAd) {
+                        interstitial = ad
+                        ad.fullScreenContentCallback =
+                            object : FullScreenContentCallback() {
+                                override fun onAdDismissedFullScreenContent() {
+                                    interstitial = null
+                                    plugin.emit("interstitialDismissed", JSObject())
+                                }
 
-                            override fun onAdFailedToShowFullScreenContent(adError: AdError) {
-                                interstitial = null
+                                override fun onAdFailedToShowFullScreenContent(adError: AdError) {
+                                    interstitial = null
+                                }
                             }
-                        }
-                    plugin.emit("interstitialLoaded", JSObject())
-                    call.resolve()
-                }
+                        plugin.emit("interstitialLoaded", JSObject())
+                        call.resolve()
+                    }
 
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    val o = JSObject()
-                    o.put("code", error.code)
-                    o.put("message", error.message)
-                    plugin.emit("interstitialFailedToLoad", o)
-                    call.reject(error.message ?: "load failed")
+                    override fun onAdFailedToLoad(error: LoadAdError) {
+                        val o = JSObject()
+                        o.put("code", error.code)
+                        o.put("message", error.message)
+                        plugin.emit("interstitialFailedToLoad", o)
+                        call.reject(error.message ?: "load failed")
+                    }
                 }
-            }
-        )
+            )
+        }
     }
 
     fun showInterstitial(call: PluginCall) {
@@ -84,39 +85,44 @@ internal class FullScreenAdController(private val plugin: BacksoulGoogleAdmobPlu
     }
 
     fun loadRewarded(call: PluginCall) {
-        val ctx = plugin.context
+        val activity = plugin.activity ?: run {
+            call.reject("No activity")
+            return
+        }
         val adUnitId = call.getString("adUnitId") ?: run {
             call.reject("adUnitId required")
             return
         }
         val req = AdMobConfig.buildRequest(call.getBoolean("isTesting", false) == true)
-        RewardedAd.load(
-            ctx,
-            adUnitId,
-            req,
-            object : RewardedAdLoadCallback() {
-                override fun onAdLoaded(ad: RewardedAd) {
-                    rewarded = ad
-                    ad.fullScreenContentCallback =
-                        object : FullScreenContentCallback() {
-                            override fun onAdDismissedFullScreenContent() {
-                                rewarded = null
-                                plugin.emit("rewardedDismissed", JSObject())
+        activity.runOnUiThread {
+            RewardedAd.load(
+                activity,
+                adUnitId,
+                req,
+                object : RewardedAdLoadCallback() {
+                    override fun onAdLoaded(ad: RewardedAd) {
+                        rewarded = ad
+                        ad.fullScreenContentCallback =
+                            object : FullScreenContentCallback() {
+                                override fun onAdDismissedFullScreenContent() {
+                                    rewarded = null
+                                    plugin.emit("rewardedDismissed", JSObject())
+                                }
                             }
-                        }
-                    plugin.emit("rewardedLoaded", JSObject())
-                    call.resolve()
-                }
+                        plugin.emit("rewardedLoaded", JSObject())
+                        call.resolve()
+                    }
 
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    val o = JSObject()
-                    o.put("code", error.code)
-                    o.put("message", error.message)
-                    plugin.emit("rewardedFailedToLoad", o)
-                    call.reject(error.message ?: "load failed")
+                    override fun onAdFailedToLoad(error: LoadAdError) {
+                        val o = JSObject()
+                        o.put("code", error.code)
+                        o.put("message", error.message)
+                        plugin.emit("rewardedFailedToLoad", o)
+                        call.reject(error.message ?: "load failed")
+                    }
                 }
-            }
-        )
+            )
+        }
     }
 
     fun showRewarded(call: PluginCall) {
@@ -144,39 +150,44 @@ internal class FullScreenAdController(private val plugin: BacksoulGoogleAdmobPlu
     }
 
     fun loadRewardedInterstitial(call: PluginCall) {
-        val ctx = plugin.context
+        val activity = plugin.activity ?: run {
+            call.reject("No activity")
+            return
+        }
         val adUnitId = call.getString("adUnitId") ?: run {
             call.reject("adUnitId required")
             return
         }
         val req = AdMobConfig.buildRequest(call.getBoolean("isTesting", false) == true)
-        RewardedInterstitialAd.load(
-            ctx,
-            adUnitId,
-            req,
-            object : RewardedInterstitialAdLoadCallback() {
-                override fun onAdLoaded(ad: RewardedInterstitialAd) {
-                    rewardedInterstitial = ad
-                    ad.fullScreenContentCallback =
-                        object : FullScreenContentCallback() {
-                            override fun onAdDismissedFullScreenContent() {
-                                rewardedInterstitial = null
-                                plugin.emit("rewardedInterstitialDismissed", JSObject())
+        activity.runOnUiThread {
+            RewardedInterstitialAd.load(
+                activity,
+                adUnitId,
+                req,
+                object : RewardedInterstitialAdLoadCallback() {
+                    override fun onAdLoaded(ad: RewardedInterstitialAd) {
+                        rewardedInterstitial = ad
+                        ad.fullScreenContentCallback =
+                            object : FullScreenContentCallback() {
+                                override fun onAdDismissedFullScreenContent() {
+                                    rewardedInterstitial = null
+                                    plugin.emit("rewardedInterstitialDismissed", JSObject())
+                                }
                             }
-                        }
-                    plugin.emit("rewardedInterstitialLoaded", JSObject())
-                    call.resolve()
-                }
+                        plugin.emit("rewardedInterstitialLoaded", JSObject())
+                        call.resolve()
+                    }
 
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    val o = JSObject()
-                    o.put("code", error.code)
-                    o.put("message", error.message)
-                    plugin.emit("rewardedInterstitialFailedToLoad", o)
-                    call.reject(error.message ?: "load failed")
+                    override fun onAdFailedToLoad(error: LoadAdError) {
+                        val o = JSObject()
+                        o.put("code", error.code)
+                        o.put("message", error.message)
+                        plugin.emit("rewardedInterstitialFailedToLoad", o)
+                        call.reject(error.message ?: "load failed")
+                    }
                 }
-            }
-        )
+            )
+        }
     }
 
     fun showRewardedInterstitial(call: PluginCall) {
@@ -204,39 +215,45 @@ internal class FullScreenAdController(private val plugin: BacksoulGoogleAdmobPlu
     }
 
     fun loadAppOpen(call: PluginCall) {
-        val ctx = plugin.context
+        val activity = plugin.activity ?: run {
+            call.reject("No activity")
+            return
+        }
         val adUnitId = call.getString("adUnitId") ?: run {
             call.reject("adUnitId required")
             return
         }
         val req = AdMobConfig.buildRequest(call.getBoolean("isTesting", false) == true)
-        AppOpenAd.load(
-            ctx,
-            adUnitId,
-            req,
-            object : AppOpenAd.AppOpenAdLoadCallback() {
-                override fun onAdLoaded(ad: AppOpenAd) {
-                    appOpen = ad
-                    ad.fullScreenContentCallback =
-                        object : FullScreenContentCallback() {
-                            override fun onAdDismissedFullScreenContent() {
-                                appOpen = null
-                                plugin.emit("appOpenDismissed", JSObject())
+        // Capacitor invoca @PluginMethod en el hilo CapacitorPlugins; AppOpenAd.load exige el main thread.
+        activity.runOnUiThread {
+            AppOpenAd.load(
+                activity,
+                adUnitId,
+                req,
+                object : AppOpenAd.AppOpenAdLoadCallback() {
+                    override fun onAdLoaded(ad: AppOpenAd) {
+                        appOpen = ad
+                        ad.fullScreenContentCallback =
+                            object : FullScreenContentCallback() {
+                                override fun onAdDismissedFullScreenContent() {
+                                    appOpen = null
+                                    plugin.emit("appOpenDismissed", JSObject())
+                                }
                             }
-                        }
-                    plugin.emit("appOpenLoaded", JSObject())
-                    call.resolve()
-                }
+                        plugin.emit("appOpenLoaded", JSObject())
+                        call.resolve()
+                    }
 
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    val o = JSObject()
-                    o.put("code", error.code)
-                    o.put("message", error.message)
-                    plugin.emit("appOpenFailedToLoad", o)
-                    call.reject(error.message ?: "load failed")
+                    override fun onAdFailedToLoad(error: LoadAdError) {
+                        val o = JSObject()
+                        o.put("code", error.code)
+                        o.put("message", error.message)
+                        plugin.emit("appOpenFailedToLoad", o)
+                        call.reject(error.message ?: "load failed")
+                    }
                 }
-            }
-        )
+            )
+        }
     }
 
     fun showAppOpen(call: PluginCall) {
